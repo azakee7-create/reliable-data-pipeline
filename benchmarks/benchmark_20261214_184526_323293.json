@@ -1,0 +1,65 @@
+{
+  "timestamp": "20261214_184526_323293",
+  "python_version": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+  "memory_tracing_enabled": false,
+  "results": [
+    {
+      "records": 100000,
+      "batch_size": 100,
+      "duration_seconds": 26.7679,
+      "records_per_second": 3735.81,
+      "peak_python_memory_mb": null,
+      "database_size_mb": 19.48,
+      "inserted": 90037,
+      "rejected": 7195,
+      "duplicates": 2768,
+      "batches": 1000,
+      "retries": 0,
+      "status": "completed"
+    },
+    {
+      "records": 100000,
+      "batch_size": 1000,
+      "duration_seconds": 8.7359,
+      "records_per_second": 11447.05,
+      "peak_python_memory_mb": null,
+      "database_size_mb": 19.48,
+      "inserted": 90037,
+      "rejected": 7195,
+      "duplicates": 2768,
+      "batches": 100,
+      "retries": 0,
+      "status": "completed"
+    },
+    {
+      "records": 100000,
+      "batch_size": 5000,
+      "duration_seconds": 4.6013,
+      "records_per_second": 21733.16,
+      "peak_python_memory_mb": null,
+      "database_size_mb": 19.48,
+      "inserted": 90037,
+      "rejected": 7195,
+      "duplicates": 2768,
+      "batches": 20,
+      "retries": 0,
+      "status": "completed"
+    },
+    {
+      "records": 100000,
+      "batch_size": 10000,
+      "duration_seconds": 3.8484,
+      "records_per_second": 25984.81,
+      "peak_python_memory_mb": null,
+      "database_size_mb": 19.48,
+      "inserted": 90037,
+      "rejected": 7195,
+      "duplicates": 2768,
+      "batches": 10,
+      "retries": 0,
+      "status": "completed"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "timestamp": "20261214_184935_328555",
+  "python_version": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+  "memory_tracing_enabled": false,
+  "results": [
+    {
+      "records": 1000000,
+      "batch_size": 1000,
+      "duration_seconds": 194.6812,
+      "records_per_second": 5136.6,
+      "peak_python_memory_mb": null,
+      "database_size_mb": 195.77,
+      "inserted": 899747,
+      "rejected": 72337,
+      "duplicates": 27916,
+      "batches": 1000,
+      "retries": 0,
+      "status": "completed"
+    }
+  ]
+}

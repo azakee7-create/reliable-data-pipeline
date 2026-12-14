@@ -1,0 +1,37 @@
+{
+  "timestamp": "20261214_184549_684126",
+  "python_version": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+  "memory_tracing_enabled": true,
+  "results": [
+    {
+      "records": 10000,
+      "batch_size": 1000,
+      "duration_seconds": 0.8756,
+      "records_per_second": 11420.53,
+      "peak_python_memory_mb": 4.57,
+      "database_size_mb": 1.93,
+      "inserted": 9034,
+      "rejected": 696,
+      "duplicates": 270,
+      "batches": 10,
+      "retries": 0,
+      "status": "completed"
+    },
+    {
+      "records": 100000,
+      "batch_size": 1000,
+      "duration_seconds": 13.3429,
+      "records_per_second": 7494.64,
+      "peak_python_memory_mb": 6.57,
+      "database_size_mb": 19.48,
+      "inserted": 90037,
+      "rejected": 7195,
+      "duplicates": 2768,
+      "batches": 100,
+      "retries": 0,
+      "status": "completed"
+    }
+  ]
+}

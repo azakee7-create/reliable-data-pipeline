@@ -1,0 +1,39 @@
+services:
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: reliable-data-pipeline:latest
+
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+
+    command:
+      - --input
+      - /app/data/raw/transactions.csv
+      - --database
+      - /app/data/processed/docker_transactions.db
+      - --batch-size
+      - "1000"
+
+    restart: "no"
+
+  tests:
+    image: reliable-data-pipeline:latest
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    entrypoint:
+      - python
+      - -m
+      - pytest
+
+    command:
+      - tests
+      - -v
+      - --cov=src
+      - --cov-report=term-missing

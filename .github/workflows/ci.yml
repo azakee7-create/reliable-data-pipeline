@@ -1,0 +1,97 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    name: Python Automated Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run automated tests
+        run: |
+          python -m pytest tests -v \
+            --cov=src \
+            --cov-report=term-missing \
+            --cov-report=xml \
+            --cov-fail-under=90
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-coverage
+          path: coverage.xml
+          retention-days: 14
+
+  docker-tests:
+    name: Docker Build and Integration Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker compose build
+
+      - name: Run containerized tests
+        run: docker compose run --rm tests
+
+      - name: Generate synthetic dataset
+        run: |
+          docker run --rm \
+            --user "$(id -u):$(id -g)" \
+            --entrypoint python \
+            -v "${{ github.workspace }}:/app" \
+            reliable-data-pipeline:latest \
+            -m scripts.generate_data \
+            --count 10000 \
+            --error-rate 0.10 \
+            --seed 42 \
+            --format csv
+
+      - name: Execute containerized pipeline
+        run: |
+          mkdir -p data/processed data/quarantine logs
+
+          docker compose run --rm \
+            --user "$(id -u):$(id -g)" \
+            pipeline
+
+      - name: Verify persistent database
+        run: |
+          test -s data/processed/docker_transactions.db
+
+      - name: Upload execution reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-pipeline-results
+          path: |
+            data/processed/*.json
+            data/quarantine/*.jsonl
+            logs/*.jsonl
+          retention-days: 14

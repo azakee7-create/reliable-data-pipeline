@@ -1,0 +1,5 @@
+records,batch_size,duration_seconds,records_per_second,peak_python_memory_mb,database_size_mb,inserted,rejected,duplicates,batches,retries,status
+100000,100,26.7679,3735.81,,19.48,90037,7195,2768,1000,0,completed
+100000,1000,8.7359,11447.05,,19.48,90037,7195,2768,100,0,completed
+100000,5000,4.6013,21733.16,,19.48,90037,7195,2768,20,0,completed
+100000,10000,3.8484,25984.81,,19.48,90037,7195,2768,10,0,completed
